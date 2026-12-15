@@ -1,0 +1,7 @@
+{
+  "compilerOptions": {
+    "strict": true, "noEmit": true, "target": "ES2022",
+    "module": "NodeNext", "noUncheckedIndexedAccess": true
+  },
+  "include": ["examples/price.ts", "exercises/*.ts"]
+}
