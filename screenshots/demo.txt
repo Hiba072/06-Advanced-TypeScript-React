@@ -1,0 +1,25 @@
+> demo
+> npm run build && node dist/index.js
+
+
+> build
+> tsc
+
+NexaOps | Business Operations Management System
+Order intake | USD cents
+C1 Mira
+C2 Sam
+Accepted O1 C1 pending 950
+Rejected items[0].quantity - Expected a positive safe integer
+Rejected order - Expected an order object
+Rejected status - Expected pending, confirmed, completed, cancelled
+Accepted O2 C2 cancelled 250
+
+Customer C1 O1
+Cancelled O2
+Completed (none)
+Summary | excluding cancelled value {
+  count: 2,
+  counts: { pending: 1, confirmed: 0, completed: 0, cancelled: 1 },
+  cents: 950
+}

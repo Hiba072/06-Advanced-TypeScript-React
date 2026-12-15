@@ -1,0 +1,14 @@
+> baseline
+> node baseline/src/demo.js
+
+C1 [ 'O1' ]
+cancelled [ 'O2' ]
+summary { count: 2, cents: 950 }
+valid { id: 'O1', status: 'pending', cents: 950 }
+string { id: 'O1', status: 'pending', cents: 250 }
+negative { id: 'O1', status: 'pending', cents: -125 }
+missing { id: 'O1', status: 'pending', cents: NaN }
+unsupported { id: 'O1', status: 'sent', cents: 950 }
+empty { id: 'O1', status: 'pending', cents: 0 }
+nested Cannot read properties of null (reading 'quantity')
+null Cannot read properties of null (reading 'id')

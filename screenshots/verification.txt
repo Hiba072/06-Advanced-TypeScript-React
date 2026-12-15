@@ -1,0 +1,37 @@
+> type-check
+> tsc --noEmit && npm run assessment
+
+
+> assessment
+> tsc -p ../Technical-Assessment
+
+> lint
+> biome lint src tests baseline ../Technical-Assessment
+
+> test
+> npm run build && node --test tests/orders.test.js
+
+
+> build
+> tsc
+
+✔ valid baseline orders keep line and order totals (12.7894ms)
+✔ lookups distinguish customer, status and no match (0.5227ms)
+✔ summary counts all statuses but omits cancelled value (0.439ms)
+✔ malformed roots, missing fields and unsupported headers (0.4589ms)
+✔ calendar round trip catches rollover and bad formats (3.7185ms)
+✔ nested errors identify the offending line (1.3746ms)
+✔ no numeric coercion or invalid ranges (1.2751ms)
+✔ overflow fails at line, order and collection boundaries (0.6594ms)
+✔ validated data is detached and unknown fields are dropped (0.2461ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 295.8004
+
+> build
+> tsc
