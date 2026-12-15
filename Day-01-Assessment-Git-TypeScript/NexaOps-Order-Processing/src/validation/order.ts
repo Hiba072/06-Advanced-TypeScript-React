@@ -26,13 +26,13 @@ function parseItem(value: unknown, index: number): Result<OrderItem> {
   if (!record(value)) return invalid(path, "Expected an item object");
   const { productId, quantity, unitPrice } = value;
   if (typeof productId !== "string" || !products.some(product => product.id === productId)) {
-    return invalid(path + ".productId", "Expected a known product");
+    return invalid(`${path}.productId`, "Expected a known product");
   }
   if (typeof quantity !== "number" || !Number.isSafeInteger(quantity) || quantity <= 0) {
-    return invalid(path + ".quantity", "Expected a positive safe integer");
+    return invalid(`${path}.quantity`, "Expected a positive safe integer");
   }
   if (typeof unitPrice !== "number" || !Number.isSafeInteger(unitPrice) || unitPrice < 0) {
-    return invalid(path + ".unitPrice", "Expected non-negative safe integer cents");
+    return invalid(`${path}.unitPrice`, "Expected non-negative safe integer cents");
   }
   return { ok: true, data: { productId, quantity, unitPrice } };
 }
@@ -46,7 +46,7 @@ export function parseOrder(input: unknown): Result<Order> {
   if (typeof customerId !== "string" || !customers.some(customer => customer.id === customerId)) {
     return invalid("customerId", "Expected a known customer");
   }
-  if (!statusValue(status)) return invalid("status", "Expected " + statuses.join(", "));
+  if (!statusValue(status)) return invalid("status", `Expected ${statuses.join(", ")}`);
   if (!calendarDate(createdAt)) return invalid("createdAt", "Expected a real YYYY-MM-DD date");
   if (!Array.isArray(items) || items.length === 0 || items.length > 100) {
     return invalid("items", "Expected 1-100 items");

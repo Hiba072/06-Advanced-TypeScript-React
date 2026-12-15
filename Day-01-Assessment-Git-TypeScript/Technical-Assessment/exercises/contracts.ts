@@ -5,7 +5,7 @@ price("2", 125);
 price(2, 125);
 
 // @ts-expect-error No implicit any under strict.
-function unsafe(value) { return value.quantity; }
+export function unsafe(value) { return value.quantity; }
 describe({ quantity: 2 });
 
 declare const raw: unknown;
